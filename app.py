@@ -19,3 +19,13 @@ class GerenciadorTarefas:
     def listar(self):
         """Retorna uma cópia da lista para evitar alterações externas."""
         return [tarefa.copy() for tarefa in self._tarefas]
+
+
+
+def test_adicionar_tarefa_com_outro_nome():
+    gerenciador = GerenciadorTarefas()
+    gerenciador.adicionar("Revisar GitHub Actions")
+
+    nomes = [tarefa["nome"] for tarefa in gerenciador.listar()]
+
+    assert nomes == ["Revisar GitHub Actions"]
